@@ -176,7 +176,7 @@ With the BlueToolFixup-FixA2DP fork, its `-btlfxallowanyaddr` option made the iP
 
 ## Continuity Camera stutters or won't connect
 
-From 0.8.0-alpha.1, Continuity Camera uses the companion `llw0` interface and RTG PHY sharing (on by default). Check `ioreg -l -w0 | grep -E '"(ItlwmLLW|ITLAWDLCoexRtgShare)"'`. On cross-channel setups (Mac and iPhone on different Wi-Fi channels), try the opt-in `-itlawdlrtgate -itlawdlrtnoch6` flags ([BOOT-FLAGS](BOOT-FLAGS.md#experimental)). `-itlawdlnollw` and `-itlawdlnortgshare` disable `llw0` or RTG PHY sharing for troubleshooting.
+From 0.8.0-alpha.1, Continuity Camera uses the companion `llw0` interface and RTG PHY sharing (on by default). Check `ioreg -l -w0 | grep -E '"(ItlwmLLWActive|ITLAWDLCoexRtgShare)"'`. On cross-channel setups (Mac and iPhone on different Wi-Fi channels), try the opt-in `-itlawdlrtgate -itlawdlrtnoch6` flags ([BOOT-FLAGS](BOOT-FLAGS.md#experimental)). `-itlawdlnollw` and `-itlawdlnortgshare` disable `llw0` or RTG PHY sharing for troubleshooting.
 
 ## Sidecar or Universal Control don't work
 
