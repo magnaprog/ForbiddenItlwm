@@ -10877,6 +10877,9 @@ awdlCoexTxTask(void *arg)
                 nextMS = 1;
             }
         }
+        // Without the listener nothing above is due, and what it was waiting for when it went (a held send) stays set.
+        if (!awdlCoexAdded)
+            nextMS = kAwdlCoexTxPeriodMS;
         timeout_add_msec(&awdlCoexTxTimer, nextMS);
     }
 }
