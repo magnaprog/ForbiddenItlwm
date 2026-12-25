@@ -10572,6 +10572,8 @@ awdlCoexTxTask(void *arg)
             if (gen == sc->sc_generation && awdlCoexStationTransitionGen != gen && !awdlStopping &&
                 !(sc->sc_flags & IWX_FLAG_SHUTDOWN))
                 (void)that->awdlCoexListener(sc, awdlCoexWant);
+            if (awdlSchedSp)
+                awdlSchedSpPublish();   // nothing refreshes ITLAWDLSchedAwdlOff while there is no listener
         }
     }
     if (running && !awdlStopping && awdlCoexAdded && awdlCoexGeneration == sc->sc_generation)
